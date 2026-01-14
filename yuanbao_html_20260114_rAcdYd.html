@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>给您的语音信</title>
+    <style>
+        body {
+            font-size: 24px;
+            line-height: 1.8;
+            padding: 20px;
+            background: #f5f5f5;
+            font-family: "Microsoft YaHei", sans-serif;
+        }
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        h1 {
+            color: #07c160;
+            text-align: center;
+            font-size: 32px;
+        }
+        .audio-player {
+            width: 100%;
+            margin: 30px 0;
+            background: #f0f0f0;
+            border-radius: 10px;
+            padding: 15px;
+        }
+        .big-button {
+            display: block;
+            width: 100%;
+            padding: 20px;
+            background: #07c160;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 28px;
+            margin: 10px 0;
+            text-align: center;
+            text-decoration: none;
+        }
+        .step {
+            background: #e6f7ff;
+            padding: 15px;
+            border-radius: 10px;
+            margin: 15px 0;
+            border-left: 5px solid #1890ff;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>📢 语音播放</h1>
+        
+        <div class="step">
+            <p>1. 点击下方绿色按钮播放语音</p>
+        </div>
+        
+        <!-- 音频播放器 -->
+        <audio id="myAudio" controls class="audio-player">
+            <source src="AUDIO_URL_HERE" type="audio/mp3">
+            您的浏览器不支持音频播放
+        </audio>
+        
+        <div class="step">
+            <p>2. 如需查看文字，点击这里：</p>
+            <a href="DOCUMENT_URL_HERE" class="big-button">
+                📄 查看原文
+            </a>
+        </div>
+        
+        <div class="step">
+            <p>3. 调节音量：</p>
+            <button onclick="volumeUp()" class="big-button">🔊 调大音量</button>
+            <button onclick="volumeDown()" class="big-button">🔈 调小音量</button>
+        </div>
+        
+        <div style="text-align: center; margin-top: 30px; color: #666; font-size: 20px;">
+            <p>扫描二维码后自动播放语音</p>
+            <p>无需任何额外操作</p>
+        </div>
+    </div>
+    
+    <script>
+        // 自动播放音频（微信中可能需要用户交互）
+        document.addEventListener('DOMContentLoaded', function() {
+            var audio = document.getElementById('myAudio');
+            
+            // 尝试自动播放
+            setTimeout(function() {
+                audio.play().catch(function() {
+                    // 如果自动播放失败，显示提示
+                    alert('请点击播放按钮开始收听');
+                });
+            }, 1000);
+            
+            // 设置音量适中
+            audio.volume = 0.7;
+        });
+        
+        function volumeUp() {
+            var audio = document.getElementById('myAudio');
+            if(audio.volume < 1) audio.volume += 0.1;
+        }
+        
+        function volumeDown() {
+            var audio = document.getElementById('myAudio');
+            if(audio.volume > 0) audio.volume -= 0.1;
+        }
+    </script>
+</body>
+</html>
